@@ -1,0 +1,24 @@
+const { Pool } = require ('pg')
+
+const isProduction = process.env.NODE_ENV === 'production'
+
+console.log(isProduction);
+
+let pool = null;
+if(isProduction){
+    pool = new Pool({
+        connectionString: process.env.DATABASE_URL, ssl:{
+            rejectUnauthorized: false,
+        }
+    })
+}else{
+    pool = new Pool({
+        user : 'postgres',
+        host: 'localhost',
+        database: 'trabalhofinal',
+        password: 'postgres',
+        port: 5432
+    })
+}
+
+module.exports = {pool}
